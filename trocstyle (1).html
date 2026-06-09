@@ -1,0 +1,1166 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TrocStyle</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg:       #0A0A0B;
+  --bg2:      #111113;
+  --bg3:      #18181C;
+  --bg4:      #1F1F25;
+  --border:   #2A2A32;
+  --border2:  #38383F;
+  --muted:    #6B6B7A;
+  --muted2:   #9494A5;
+  --text:     #E8E8F0;
+  --text2:    #C4C4D2;
+  --accent:   #7C6EF8;
+  --accent2:  #9D92FF;
+  --accent-glow: rgba(124,110,248,.18);
+  --green:    #2DD4A0;
+  --green-dim:#1A4A3A;
+  --red:      #F87171;
+  --red-dim:  #3A1A1A;
+  --warn:     #F5A623;
+  --r:        10px;
+  --r-lg:     16px;
+  --r-xl:     22px;
+  --shadow-s: 0 1px 4px rgba(0,0,0,.4);
+  --shadow-m: 0 4px 24px rgba(0,0,0,.5);
+  --shadow-l: 0 12px 48px rgba(0,0,0,.6);
+  --trans:    all .18s cubic-bezier(.4,0,.2,1);
+  --mono:     'JetBrains Mono', monospace;
+}
+*, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
+html { scroll-behavior:smooth; }
+body {
+  font-family: 'Inter', sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  font-size: 14px;
+  line-height: 1.6;
+  overflow-x: hidden;
+}
+a { text-decoration:none; color:inherit; }
+button, input, select, textarea { font-family:inherit; }
+::-webkit-scrollbar { width:6px; height:6px; }
+::-webkit-scrollbar-track { background:var(--bg2); }
+::-webkit-scrollbar-thumb { background:var(--border2); border-radius:3px; }
+
+/* ── NAV ── */
+nav {
+  position:sticky; top:0; z-index:200;
+  background: rgba(10,10,11,.85);
+  backdrop-filter: blur(24px) saturate(160%);
+  border-bottom: 1px solid var(--border);
+  height:58px;
+  display:flex; align-items:center;
+  padding: 0 28px;
+}
+.nav-inner {
+  width:100%; max-width:1280px; margin:0 auto;
+  display:flex; align-items:center; justify-content:space-between; gap:20px;
+}
+.logo {
+  font-weight:800; font-size:1.15rem; letter-spacing:-.3px;
+  display:flex; align-items:center; gap:7px; cursor:pointer;
+}
+.logo-mark {
+  width:26px; height:26px; border-radius:8px;
+  background:var(--accent); display:flex; align-items:center; justify-content:center;
+  font-size:.75rem; font-weight:900; color:#fff;
+}
+.nav-tabs { display:flex; gap:2px; background:var(--bg3); border:1px solid var(--border); border-radius:10px; padding:3px; }
+.nav-tab {
+  padding:6px 16px; border-radius:8px; border:none; background:transparent;
+  font-size:.8rem; font-weight:600; color:var(--muted2); cursor:pointer;
+  transition:var(--trans); white-space:nowrap;
+}
+.nav-tab:hover { color:var(--text); }
+.nav-tab.active { background:var(--bg4); color:var(--text); box-shadow:var(--shadow-s); }
+.nav-badge {
+  background:var(--accent); color:#fff;
+  border-radius:5px; padding:2px 6px;
+  font-size:.6rem; font-weight:800; margin-left:4px;
+}
+
+/* ── PAGE SYSTEM ── */
+.page { display:none; }
+.page.active { display:block; }
+
+/* ══════════════════════
+   RESELL ASSISTANT PAGE
+══════════════════════ */
+.resell-page { max-width:1100px; margin:0 auto; padding:32px 24px; }
+.page-header { margin-bottom:32px; }
+.page-eyebrow {
+  display:inline-flex; align-items:center; gap:6px;
+  background:var(--accent-glow); border:1px solid rgba(124,110,248,.3);
+  color:var(--accent2); border-radius:6px;
+  padding:4px 10px; font-size:.68rem; font-weight:700;
+  letter-spacing:.6px; text-transform:uppercase; margin-bottom:12px;
+}
+.page-title { font-size:1.8rem; font-weight:800; letter-spacing:-.4px; line-height:1.15; margin-bottom:8px; }
+.page-title em { color:var(--accent2); font-style:normal; }
+.page-sub { color:var(--muted2); font-size:.88rem; max-width:500px; line-height:1.7; }
+
+.resell-grid { display:grid; grid-template-columns:1fr 1.1fr; gap:20px; align-items:start; }
+
+/* PANEL */
+.panel {
+  background:var(--bg2); border:1px solid var(--border);
+  border-radius:var(--r-xl); overflow:hidden;
+}
+.panel-head {
+  padding:14px 18px; border-bottom:1px solid var(--border);
+  display:flex; align-items:center; gap:8px;
+  background:var(--bg3);
+}
+.panel-icon { font-size:1rem; }
+.panel-title { font-size:.8rem; font-weight:700; color:var(--text2); }
+.panel-body { padding:18px; display:flex; flex-direction:column; gap:14px; }
+
+/* INPUTS */
+.field-group { display:flex; flex-direction:column; gap:5px; }
+.field-label { font-size:.68rem; font-weight:700; text-transform:uppercase; letter-spacing:.6px; color:var(--muted); }
+.field-input, .field-select, .field-textarea {
+  border:1px solid var(--border); border-radius:var(--r);
+  padding:9px 12px; font-size:.88rem; outline:none;
+  background:var(--bg3); color:var(--text); transition:var(--trans);
+}
+.field-input::placeholder { color:var(--muted); }
+.field-input:focus, .field-select:focus, .field-textarea:focus {
+  border-color:var(--accent); box-shadow:0 0 0 3px var(--accent-glow);
+  background:var(--bg4);
+}
+.field-select option { background:var(--bg3); }
+.field-textarea { resize:vertical; min-height:80px; line-height:1.6; }
+
+.field-row { display:grid; grid-template-columns:1fr 1fr; gap:12px; }
+
+.url-wrap {
+  display:flex; border:1px solid var(--border); border-radius:var(--r); overflow:hidden;
+  transition:var(--trans);
+}
+.url-wrap:focus-within { border-color:var(--accent); box-shadow:0 0 0 3px var(--accent-glow); }
+.url-prefix {
+  background:var(--bg4); padding:9px 12px; font-size:.75rem;
+  color:var(--muted2); border-right:1px solid var(--border);
+  display:flex; align-items:center; white-space:nowrap; font-weight:600;
+  font-family:var(--mono);
+}
+.url-wrap input { flex:1; border:none; outline:none; padding:9px 12px; font-size:.85rem; color:var(--text); background:var(--bg3); }
+.url-hint {
+  font-size:.73rem; color:var(--muted); line-height:1.5;
+  background:var(--bg4); border:1px solid var(--border);
+  border-radius:8px; padding:8px 12px;
+}
+
+.cond-wrap { display:flex; flex-wrap:wrap; gap:6px; }
+.cond-btn {
+  padding:5px 12px; border-radius:7px; border:1px solid var(--border);
+  font-size:.75rem; font-weight:600; cursor:pointer; transition:var(--trans);
+  background:var(--bg3); color:var(--muted2);
+}
+.cond-btn:hover { border-color:var(--accent); color:var(--accent2); }
+.cond-btn.active { background:var(--accent-glow); border-color:var(--accent); color:var(--accent2); }
+
+.btn-run {
+  width:100%; padding:12px; border-radius:var(--r); background:var(--accent);
+  color:#fff; border:none; font-size:.9rem; font-weight:700;
+  cursor:pointer; transition:var(--trans);
+  display:flex; align-items:center; justify-content:center; gap:8px;
+  position:relative; overflow:hidden;
+}
+.btn-run::before {
+  content:''; position:absolute; inset:0;
+  background:linear-gradient(90deg,transparent,rgba(255,255,255,.08),transparent);
+  transform:translateX(-100%); transition:transform .5s;
+}
+.btn-run:hover::before { transform:translateX(100%); }
+.btn-run:hover:not(:disabled) { background:#6A5FE0; box-shadow:0 4px 20px rgba(124,110,248,.4); }
+.btn-run:disabled { opacity:.5; cursor:not-allowed; }
+.btn-run.running { background:#5a4fd4; }
+
+.err-box {
+  background:var(--red-dim); border:1px solid rgba(248,113,113,.3);
+  border-radius:8px; padding:9px 13px;
+  font-size:.8rem; color:var(--red); display:none;
+}
+.err-box.show { display:block; }
+
+/* SPINNER */
+.spin {
+  width:15px; height:15px; border-radius:50%;
+  border:2px solid rgba(255,255,255,.25); border-top-color:#fff;
+  animation:spin .65s linear infinite; display:none;
+}
+@keyframes spin { to { transform:rotate(360deg); } }
+
+/* RESULT AREA */
+.result-area { display:flex; flex-direction:column; gap:16px; }
+.empty-state {
+  background:var(--bg2); border:1px dashed var(--border);
+  border-radius:var(--r-xl); padding:52px 28px; text-align:center;
+}
+.empty-icon { font-size:2.4rem; margin-bottom:12px; }
+.empty-title { font-size:.95rem; font-weight:700; margin-bottom:6px; }
+.empty-sub { font-size:.82rem; color:var(--muted2); line-height:1.65; }
+
+/* PRICE HERO CARD */
+.price-hero {
+  border-radius:var(--r-xl); padding:24px;
+  background:linear-gradient(135deg,#1A1A2E 0%,#16213E 50%,#0F3460 100%);
+  border:1px solid rgba(124,110,248,.25);
+  position:relative; overflow:hidden;
+}
+.price-hero::before {
+  content:''; position:absolute;
+  right:-60px; top:-60px; width:200px; height:200px;
+  border-radius:50%; background:rgba(124,110,248,.08);
+}
+.price-hero::after {
+  content:''; position:absolute;
+  left:-30px; bottom:-40px; width:120px; height:120px;
+  border-radius:50%; background:rgba(45,212,160,.05);
+}
+.ph-eyebrow {
+  font-size:.65rem; font-weight:700; text-transform:uppercase;
+  letter-spacing:.8px; color:rgba(255,255,255,.45); margin-bottom:5px;
+}
+.ph-price { font-size:2.8rem; font-weight:900; color:#fff; letter-spacing:-.6px; margin-bottom:18px; font-family:var(--mono); }
+.ph-chips { display:flex; gap:10px; flex-wrap:wrap; margin-bottom:18px; }
+.ph-chip {
+  background:rgba(255,255,255,.08); border:1px solid rgba(255,255,255,.1);
+  border-radius:8px; padding:7px 13px;
+  display:flex; flex-direction:column; gap:2px;
+}
+.ph-chip-label { font-size:.62rem; color:rgba(255,255,255,.45); text-transform:uppercase; letter-spacing:.4px; }
+.ph-chip-val { font-size:.9rem; font-weight:700; color:#fff; font-family:var(--mono); }
+.ph-chip-val.up { color:#2DD4A0; }
+.conf-row { }
+.conf-header { display:flex; justify-content:space-between; margin-bottom:5px; }
+.conf-label { font-size:.65rem; color:rgba(255,255,255,.4); text-transform:uppercase; letter-spacing:.5px; }
+.conf-val { font-size:.72rem; font-weight:700; color:rgba(255,255,255,.75); font-family:var(--mono); }
+.conf-track { height:4px; background:rgba(255,255,255,.12); border-radius:50px; overflow:hidden; }
+.conf-bar { height:100%; background:linear-gradient(90deg,var(--accent),var(--green)); border-radius:50px; width:0; transition:width 1s cubic-bezier(.34,1.56,.64,1); }
+
+/* RESULT CARDS */
+.rcard {
+  background:var(--bg2); border:1px solid var(--border);
+  border-radius:var(--r-xl); overflow:hidden;
+}
+.rcard-head {
+  padding:12px 16px; border-bottom:1px solid var(--border);
+  display:flex; align-items:center; justify-content:space-between;
+  background:var(--bg3);
+}
+.rcard-title { font-size:.78rem; font-weight:700; display:flex; align-items:center; gap:6px; }
+.rcard-body { padding:16px; }
+
+.scores-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:10px; margin-bottom:14px; }
+.score-cell {
+  background:var(--bg3); border:1px solid var(--border);
+  border-radius:10px; padding:11px 8px; text-align:center;
+}
+.score-val { font-size:1rem; font-weight:800; font-family:var(--mono); display:block; margin-bottom:2px; }
+.score-lbl { font-size:.65rem; color:var(--muted2); }
+
+.analysis-text { font-size:.84rem; line-height:1.8; color:var(--text2); }
+
+.annonce-box {
+  background:var(--bg3); border:1px solid var(--border);
+  border-radius:10px; padding:14px; font-size:.84rem;
+  line-height:1.8; color:var(--text2); white-space:pre-wrap;
+  font-family:var(--mono); font-size:.8rem;
+}
+.tags-row { display:flex; flex-wrap:wrap; gap:6px; margin-top:12px; }
+.tag-chip {
+  background:var(--accent-glow); color:var(--accent2);
+  border:1px solid rgba(124,110,248,.25);
+  border-radius:6px; padding:3px 10px; font-size:.72rem; font-weight:500;
+}
+.copy-btn {
+  padding:5px 12px; border-radius:6px;
+  background:var(--bg4); border:1px solid var(--border2);
+  font-size:.72rem; font-weight:600; cursor:pointer; transition:var(--trans);
+  color:var(--muted2);
+}
+.copy-btn:hover { border-color:var(--accent); color:var(--accent2); }
+
+/* ══════════════
+   MARKET TRENDS
+══════════════ */
+.trends-page { max-width:1280px; margin:0 auto; padding:32px 24px; }
+
+.trends-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(300px,1fr)); gap:16px; margin-bottom:32px; }
+
+.trend-card {
+  background:var(--bg2); border:1px solid var(--border);
+  border-radius:var(--r-xl); padding:0; overflow:hidden;
+  cursor:pointer; transition:var(--trans);
+}
+.trend-card:hover { border-color:var(--border2); transform:translateY(-2px); box-shadow:var(--shadow-m); }
+.trend-card-head { padding:16px 18px 10px; display:flex; align-items:center; justify-content:space-between; }
+.trend-name { font-weight:700; font-size:.92rem; display:flex; align-items:center; gap:8px; }
+.trend-emoji { font-size:1.4rem; }
+.trend-badge {
+  font-size:.65rem; font-weight:700; padding:3px 8px;
+  border-radius:5px; text-transform:uppercase; letter-spacing:.4px;
+}
+.trend-badge.hot { background:rgba(248,113,113,.15); color:var(--red); border:1px solid rgba(248,113,113,.25); }
+.trend-badge.up  { background:rgba(45,212,160,.12); color:var(--green); border:1px solid rgba(45,212,160,.25); }
+.trend-badge.steady { background:var(--bg4); color:var(--muted2); border:1px solid var(--border); }
+
+.trend-stats { padding:4px 18px 12px; display:flex; gap:20px; }
+.tstat { }
+.tstat-val { font-size:1.1rem; font-weight:800; font-family:var(--mono); }
+.tstat-val.pos { color:var(--green); }
+.tstat-val.neg { color:var(--red); }
+.tstat-lbl { font-size:.65rem; color:var(--muted); }
+
+/* MINI CHART */
+.mini-chart { padding:0 0 0; }
+canvas.sparkline { width:100%; height:70px; display:block; }
+
+.trend-footer {
+  padding:10px 18px 14px;
+  border-top:1px solid var(--border);
+  display:flex; align-items:center; justify-content:space-between;
+}
+.trend-advice { font-size:.75rem; color:var(--muted2); line-height:1.4; flex:1; }
+.trend-action {
+  padding:5px 12px; border-radius:7px; background:var(--accent-glow);
+  border:1px solid rgba(124,110,248,.3); color:var(--accent2);
+  font-size:.72rem; font-weight:700; cursor:pointer; transition:var(--trans);
+  white-space:nowrap; margin-left:10px;
+}
+.trend-action:hover { background:var(--accent); color:#fff; border-color:var(--accent); }
+
+/* DETAIL MODAL */
+.detail-modal {
+  display:none; position:fixed; inset:0; z-index:400;
+  background:rgba(0,0,0,.75); backdrop-filter:blur(8px);
+  align-items:center; justify-content:center; padding:20px;
+}
+.detail-modal.open { display:flex; }
+.detail-box {
+  background:var(--bg2); border:1px solid var(--border2);
+  border-radius:var(--r-xl); max-width:760px; width:100%;
+  max-height:90vh; overflow-y:auto;
+  box-shadow:var(--shadow-l);
+  animation:popIn .2s cubic-bezier(.34,1.56,.64,1);
+}
+@keyframes popIn { from{opacity:0;transform:scale(.95)} to{opacity:1;transform:none} }
+.detail-top {
+  padding:16px 20px; border-bottom:1px solid var(--border);
+  display:flex; justify-content:space-between; align-items:center;
+  position:sticky; top:0; background:var(--bg2); z-index:1;
+}
+.detail-top-title { font-size:.92rem; font-weight:700; }
+.close-btn {
+  width:28px; height:28px; border-radius:7px; border:1px solid var(--border);
+  background:var(--bg3); cursor:pointer; color:var(--muted2);
+  display:flex; align-items:center; justify-content:center; font-size:.8rem;
+  transition:var(--trans);
+}
+.close-btn:hover { background:var(--border); color:var(--text); }
+.detail-body { padding:20px; }
+.detail-chart-wrap { margin-bottom:20px; }
+canvas.big-chart { width:100%; height:220px; display:block; }
+.detail-stats-grid { display:grid; grid-template-columns:repeat(4,1fr); gap:10px; margin-bottom:20px; }
+.detail-stat {
+  background:var(--bg3); border:1px solid var(--border);
+  border-radius:10px; padding:12px; text-align:center;
+}
+.detail-stat-val { font-size:1.1rem; font-weight:800; font-family:var(--mono); display:block; margin-bottom:2px; }
+.detail-stat-lbl { font-size:.65rem; color:var(--muted2); }
+.detail-analysis { font-size:.84rem; line-height:1.8; color:var(--text2); margin-bottom:16px; }
+.best-buy-section { background:var(--bg3); border:1px solid var(--border); border-radius:12px; padding:16px; }
+.best-buy-title { font-size:.75rem; font-weight:700; text-transform:uppercase; letter-spacing:.5px; color:var(--muted); margin-bottom:12px; }
+.buy-items { display:flex; flex-direction:column; gap:8px; }
+.buy-item {
+  display:flex; align-items:center; justify-content:space-between;
+  background:var(--bg2); border:1px solid var(--border);
+  border-radius:8px; padding:10px 14px;
+}
+.buy-item-name { font-size:.83rem; font-weight:600; }
+.buy-item-meta { font-size:.72rem; color:var(--muted2); }
+.buy-item-price { font-size:.88rem; font-weight:800; font-family:var(--mono); }
+.buy-item-margin { font-size:.72rem; color:var(--green); font-weight:600; font-family:var(--mono); }
+
+/* TOAST */
+.toast {
+  position:fixed; bottom:20px; right:20px; z-index:999;
+  background:var(--bg3); color:var(--text); border:1px solid var(--border2);
+  border-radius:10px; padding:11px 16px;
+  font-size:.82rem; font-weight:600;
+  box-shadow:var(--shadow-l);
+  transform:translateY(60px); opacity:0;
+  transition:all .3s cubic-bezier(.34,1.56,.64,1);
+  display:flex; align-items:center; gap:8px; max-width:280px;
+}
+.toast.show { transform:translateY(0); opacity:1; }
+
+/* SKEL */
+.skel {
+  background:linear-gradient(90deg,var(--bg3) 25%,var(--bg4) 50%,var(--bg3) 75%);
+  background-size:200% 100%; animation:shimmer 1.3s infinite;
+  border-radius:6px; height:12px;
+}
+@keyframes shimmer { 0%{background-position:200% 0} 100%{background-position:-200% 0} }
+
+/* RESPONSIVE */
+@media(max-width:900px) {
+  .resell-grid { grid-template-columns:1fr; }
+  .trends-grid { grid-template-columns:1fr 1fr; }
+  .detail-stats-grid { grid-template-columns:1fr 1fr; }
+}
+@media(max-width:600px) {
+  nav { padding:0 14px; }
+  .nav-tabs { gap:1px; }
+  .nav-tab { padding:6px 10px; font-size:.72rem; }
+  .resell-page, .trends-page { padding:20px 14px; }
+  .trends-grid { grid-template-columns:1fr; }
+  .field-row { grid-template-columns:1fr; }
+  .ph-price { font-size:2rem; }
+  .scores-grid { grid-template-columns:1fr 1fr; }
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-inner">
+    <div class="logo" onclick="showPage('resell')">
+      <div class="logo-mark">TS</div>
+      TrocStyle
+    </div>
+    <div class="nav-tabs">
+      <button class="nav-tab active" id="tab-resell" onclick="showPage('resell')">⚡ Analyse Revente</button>
+      <button class="nav-tab" id="tab-trends" onclick="showPage('trends')">📈 Marché</button>
+    </div>
+    <div style="width:100px"></div>
+  </div>
+</nav>
+
+<!-- ══════════════════════════════════════
+     PAGE ANALYSE REVENTE
+══════════════════════════════════════ -->
+<div class="page active" id="page-resell">
+<div class="resell-page">
+  <div class="page-header">
+    <div class="page-eyebrow">⚡ IA · Analyse marché</div>
+    <h1 class="page-title">Calcule ta <em>marge</em> en secondes</h1>
+    <p class="page-sub">Colle n'importe quel lien — Vinted, Leboncoin, eBay, Vestiaire — l'IA analyse le marché réel et optimise ton prix de revente.</p>
+  </div>
+
+  <div class="resell-grid">
+    <!-- INPUT SIDE -->
+    <div style="display:flex;flex-direction:column;gap:14px;">
+
+      <div class="panel">
+        <div class="panel-head">
+          <span class="panel-icon">🔗</span>
+          <span class="panel-title">Lien de l'article (optionnel)</span>
+        </div>
+        <div class="panel-body">
+          <div class="field-group">
+            <div class="url-wrap">
+              <div class="url-prefix">URL</div>
+              <input type="text" id="urlInput" placeholder="https://vinted.fr/… ou leboncoin.fr/…">
+            </div>
+          </div>
+          <div class="url-hint">💡 Vinted / Leboncoin / eBay / Vestiaire / Instagram… Remplis aussi les champs ci-dessous pour une analyse plus précise.</div>
+        </div>
+      </div>
+
+      <div class="panel">
+        <div class="panel-head">
+          <span class="panel-icon">📦</span>
+          <span class="panel-title">Infos du produit</span>
+        </div>
+        <div class="panel-body">
+          <div class="field-group">
+            <label class="field-label">Titre du produit *</label>
+            <input type="text" class="field-input" id="pTitle" placeholder="Ex : Nike Air Max 90 blanc T42, iPhone 15 Pro 256Go…">
+          </div>
+          <div class="field-row">
+            <div class="field-group">
+              <label class="field-label">Prix d'achat (€) *</label>
+              <input type="number" class="field-input" id="pBuyPrice" placeholder="35" min="0" step="0.5">
+            </div>
+            <div class="field-group">
+              <label class="field-label">Frais port / achat (€)</label>
+              <input type="number" class="field-input" id="pFees" placeholder="5" min="0" step="0.5">
+            </div>
+          </div>
+          <div class="field-row">
+            <div class="field-group">
+              <label class="field-label">Catégorie</label>
+              <select class="field-select" id="pCat">
+                <option value="">Choisir…</option>
+                <option value="sneakers">👟 Sneakers / Chaussures</option>
+                <option value="vetements_femme">👗 Vêtements femme</option>
+                <option value="vetements_homme">👕 Vêtements homme</option>
+                <option value="accessoires">👜 Accessoires / Sacs</option>
+                <option value="electronique">📱 Électronique</option>
+                <option value="jeux_video">🎮 Jeux vidéo / Consoles</option>
+                <option value="montres">⌚ Montres / Bijoux</option>
+                <option value="maison">🏠 Maison / Déco</option>
+                <option value="livres">📚 Livres / Jeux</option>
+                <option value="sport">⚽ Sport / Loisirs</option>
+                <option value="voitures">🚗 Auto / Moto</option>
+              </select>
+            </div>
+            <div class="field-group">
+              <label class="field-label">État</label>
+              <div class="cond-wrap" id="condBtns">
+                <button class="cond-btn" data-val="Neuf avec étiquette">Neuf 🏷️</button>
+                <button class="cond-btn" data-val="Neuf sans étiquette">Neuf</button>
+                <button class="cond-btn active" data-val="Très bon état">Très bon</button>
+                <button class="cond-btn" data-val="Bon état">Bon état</button>
+                <button class="cond-btn" data-val="Acceptable">Acceptable</button>
+              </div>
+            </div>
+          </div>
+          <div class="field-group">
+            <label class="field-label">Description (marque, matière, défauts…)</label>
+            <textarea class="field-textarea" id="pDesc" placeholder="Marque, référence, taille, matière, défauts éventuels, édition limitée, popularité actuelle…"></textarea>
+          </div>
+        </div>
+      </div>
+
+      <div class="err-box" id="rError">⚠️ Remplis au minimum le titre et le prix d'achat.</div>
+
+      <button class="btn-run" id="btnRun" onclick="runAnalysis()">
+        <div class="spin" id="spinner"></div>
+        <span id="btnTxt">⚡ Analyser le marché et calculer le prix</span>
+      </button>
+
+    </div>
+
+    <!-- RESULT SIDE -->
+    <div class="result-area" id="resultArea">
+      <div class="empty-state">
+        <div class="empty-icon">🎯</div>
+        <div class="empty-title">Prêt à analyser</div>
+        <div class="empty-sub">Renseigne un article, lance l'analyse.<br>Le résultat apparaît ici avec le prix de revente optimal, l'analyse du marché réel et une annonce prête à publier.</div>
+      </div>
+    </div>
+  </div>
+</div>
+</div>
+
+<!-- ══════════════════════════════════════
+     PAGE MARCHÉ TENDANCES
+══════════════════════════════════════ -->
+<div class="page" id="page-trends">
+<div class="trends-page">
+  <div class="page-header">
+    <div class="page-eyebrow">📈 Cours du marché · Temps réel IA</div>
+    <h1 class="page-title">Les catégories <em>les plus rentables</em></h1>
+    <p class="page-sub">Données de marché analysées par l'IA — tendances, marges moyennes et meilleurs articles à acheter-revendre en ce moment.</p>
+  </div>
+
+  <div class="trends-grid" id="trendsGrid">
+    <!-- cartes générées en JS -->
+  </div>
+
+  <div class="panel" style="margin-top:8px;">
+    <div class="panel-head">
+      <span class="panel-icon">🏆</span>
+      <span class="panel-title">Top affaires à saisir maintenant — analyse IA</span>
+    </div>
+    <div class="panel-body" id="topDealsWrap">
+      <div style="color:var(--muted2);font-size:.83rem;">Clique sur une catégorie ci-dessus pour voir l'analyse détaillée.</div>
+    </div>
+  </div>
+</div>
+</div>
+
+<!-- DETAIL MODAL -->
+<div class="detail-modal" id="detailModal" onclick="closeDetailBg(event)">
+  <div class="detail-box">
+    <div class="detail-top">
+      <span class="detail-top-title" id="detailTitle">Analyse détaillée</span>
+      <button class="close-btn" onclick="closeDetail()">✕</button>
+    </div>
+    <div class="detail-body" id="detailBody"></div>
+  </div>
+</div>
+
+<!-- TOAST -->
+<div class="toast" id="toast"><span id="toastMsg"></span></div>
+
+<script>
+/* ─── NAVIGATION ─── */
+function showPage(p) {
+  document.querySelectorAll('.page').forEach(el => el.classList.remove('active'));
+  document.querySelectorAll('.nav-tab').forEach(el => el.classList.remove('active'));
+  document.getElementById('page-' + p).classList.add('active');
+  document.getElementById('tab-' + p).classList.add('active');
+  window.scrollTo({top:0, behavior:'smooth'});
+  if(p === 'trends' && !trendsLoaded) loadTrends();
+}
+
+/* ─── TOAST ─── */
+let toastT;
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  document.getElementById('toastMsg').textContent = msg;
+  t.classList.add('show');
+  clearTimeout(toastT);
+  toastT = setTimeout(() => t.classList.remove('show'), 3200);
+}
+
+/* ─── CONDITION BUTTONS ─── */
+document.querySelectorAll('.cond-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('.cond-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+  });
+});
+function getCondition() {
+  const a = document.querySelector('.cond-btn.active');
+  return a ? a.dataset.val : 'Très bon état';
+}
+
+/* ─── RESELL ANALYSIS ─── */
+async function runAnalysis() {
+  const title    = document.getElementById('pTitle').value.trim();
+  const buyPrice = parseFloat(document.getElementById('pBuyPrice').value) || 0;
+  const fees     = parseFloat(document.getElementById('pFees').value) || 0;
+  const cat      = document.getElementById('pCat').value;
+  const cond     = getCondition();
+  const desc     = document.getElementById('pDesc').value.trim();
+  const url      = document.getElementById('urlInput').value.trim();
+
+  if (!title || !buyPrice) {
+    const err = document.getElementById('rError');
+    err.classList.add('show');
+    setTimeout(() => err.classList.remove('show'), 3500);
+    return;
+  }
+
+  const btn = document.getElementById('btnRun');
+  const sp  = document.getElementById('spinner');
+  const bt  = document.getElementById('btnTxt');
+  btn.disabled = true; btn.classList.add('running');
+  sp.style.display = 'block'; bt.textContent = 'Analyse du marché en cours…';
+
+  const ra = document.getElementById('resultArea');
+  ra.innerHTML = `<div class="empty-state" style="text-align:left;padding:20px;">
+    <div style="font-size:.72rem;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.5px;margin-bottom:14px">Analyse en cours…</div>
+    <div class="skel" style="height:20px;margin-bottom:10px"></div>
+    <div class="skel" style="width:55%;margin-bottom:22px"></div>
+    <div class="skel" style="height:60px;margin-bottom:10px"></div>
+    <div class="skel" style="margin-bottom:6px"></div>
+    <div class="skel" style="width:70%;margin-bottom:6px"></div>
+    <div class="skel" style="width:45%"></div>
+  </div>`;
+
+  const buyTotal = buyPrice + fees;
+
+  const prompt = `Tu es un expert en revente seconde main sur Vinted, Leboncoin, eBay France, Vestiaire Collective et Facebook Marketplace. 
+Tu dois analyser le marché RÉEL de cet article et calculer un prix de revente optimal basé sur :
+- Les prix réellement pratiqués sur ces plateformes pour ce type d'article
+- La tendance actuelle du marché (offre/demande)
+- La saisonnalité et les tendances mode/tech du moment
+- La rareté et la popularité de la marque/référence
+- La marge nette réaliste après commissions plateformes (~15% sur Vinted)
+
+ARTICLE À ANALYSER :
+- Titre : ${title}
+- Catégorie : ${cat || 'non précisée'}
+- État : ${cond}
+- Coût total (achat + frais) : ${buyTotal.toFixed(2)} €
+- Description : ${desc || 'non fournie'}
+${url ? `- Source : ${url}` : ''}
+
+Retourne UNIQUEMENT un objet JSON valide, sans markdown, sans backticks, sans texte avant ou après.
+
+{
+  "suggested_price": <prix de revente optimal en €, nombre avec 2 décimales>,
+  "buy_price_total": ${buyTotal.toFixed(2)},
+  "net_after_commission": <marge nette après ~15% commission plateforme, 2 décimales>,
+  "confidence": <indice de confiance 0-100 basé sur la clarté des infos fournies>,
+  "market_range": {"low": <prix bas du marché>, "high": <prix haut>, "median": <médiane>},
+  "scores": [
+    {"icon":"🔥","value":"<X/5 étoiles>","label":"Tendance marché"},
+    {"icon":"💰","value":"<X/5 étoiles>","label":"Rentabilité"},
+    {"icon":"⚡","value":"<ex: 2-5 jours>","label":"Délai vente estimé"}
+  ],
+  "analysis": "<3-4 phrases précises : fourchette de prix constatée sur les plateformes, tendance de la demande, conseils spécifiques pour maximiser la vente (photos, mots-clés, timing), avertissements si marge faible>",
+  "best_platform": "<plateforme recommandée pour revendre cet article et pourquoi en 1 phrase>",
+  "annonce": "<annonce vendeuse complète 5-7 lignes, optimisée SEO Vinted/Leboncoin, avec titre accrocheur, description précise, mots-clés pertinents, ton vendeur expérimenté>",
+  "tags": ["<tag1>","<tag2>","<tag3>","<tag4>","<tag5>","<tag6>"]
+}`;
+
+  try {
+    const res = await fetch('https://api.anthropic.com/v1/messages', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        model: 'claude-sonnet-4-20250514',
+        max_tokens: 1200,
+        messages: [{ role: 'user', content: prompt }]
+      })
+    });
+    if (!res.ok) throw new Error('Erreur API ' + res.status);
+    const d   = await res.json();
+    const raw = d.content.map(b => b.text || '').join('').replace(/```json|```/g, '').trim();
+    const data = JSON.parse(raw);
+    renderResult(data);
+    showToast('✅ Analyse terminée !');
+  } catch(err) {
+    ra.innerHTML = `<div class="empty-state"><div class="empty-icon">❌</div><div class="empty-title">Erreur d'analyse</div><div class="empty-sub">${err.message || 'Une erreur est survenue. Réessaie.'}</div></div>`;
+    showToast('❌ ' + err.message);
+  } finally {
+    btn.disabled = false; btn.classList.remove('running');
+    sp.style.display = 'none'; bt.textContent = '⚡ Analyser le marché et calculer le prix';
+  }
+}
+
+function renderResult(data) {
+  const margin = (data.suggested_price - data.buy_price_total).toFixed(2);
+  const pct    = Math.round(((data.suggested_price - data.buy_price_total) / data.buy_price_total) * 100);
+  const netM   = data.net_after_commission ? data.net_after_commission.toFixed(2) : (margin * 0.85).toFixed(2);
+  const ra     = document.getElementById('resultArea');
+
+  ra.innerHTML = `
+    <!-- PRICE HERO -->
+    <div class="price-hero">
+      <div class="ph-eyebrow">PRIX DE REVENTE OPTIMAL</div>
+      <div class="ph-price">${data.suggested_price.toFixed(2)} €</div>
+      <div class="ph-chips">
+        <div class="ph-chip">
+          <span class="ph-chip-label">Acheté</span>
+          <span class="ph-chip-val">${data.buy_price_total.toFixed(2)} €</span>
+        </div>
+        <div class="ph-chip">
+          <span class="ph-chip-label">Marge brute</span>
+          <span class="ph-chip-val up">+${margin} €</span>
+        </div>
+        <div class="ph-chip">
+          <span class="ph-chip-label">Gain</span>
+          <span class="ph-chip-val up">+${pct}%</span>
+        </div>
+        <div class="ph-chip">
+          <span class="ph-chip-label">Net / commission</span>
+          <span class="ph-chip-val up">≈ +${netM} €</span>
+        </div>
+      </div>
+      ${data.market_range ? `
+      <div class="ph-chips" style="margin-bottom:14px">
+        <div class="ph-chip">
+          <span class="ph-chip-label">Fourchette basse</span>
+          <span class="ph-chip-val">${data.market_range.low} €</span>
+        </div>
+        <div class="ph-chip">
+          <span class="ph-chip-label">Médiane marché</span>
+          <span class="ph-chip-val">${data.market_range.median} €</span>
+        </div>
+        <div class="ph-chip">
+          <span class="ph-chip-label">Fourchette haute</span>
+          <span class="ph-chip-val">${data.market_range.high} €</span>
+        </div>
+      </div>` : ''}
+      <div class="conf-row">
+        <div class="conf-header">
+          <span class="conf-label">Indice de confiance de l'analyse</span>
+          <span class="conf-val">${data.confidence}%</span>
+        </div>
+        <div class="conf-track"><div class="conf-bar" id="confFill"></div></div>
+      </div>
+    </div>
+
+    <!-- MARKET ANALYSIS -->
+    <div class="rcard">
+      <div class="rcard-head">
+        <span class="rcard-title">📊 Analyse du marché réel</span>
+      </div>
+      <div class="rcard-body">
+        <div class="scores-grid">
+          ${data.scores.map(s => `
+            <div class="score-cell">
+              <div style="font-size:1.3rem;margin-bottom:4px">${s.icon}</div>
+              <span class="score-val">${s.value}</span>
+              <span class="score-lbl">${s.label}</span>
+            </div>
+          `).join('')}
+        </div>
+        <div class="analysis-text">${data.analysis}</div>
+        ${data.best_platform ? `
+        <div style="margin-top:12px;background:var(--bg3);border:1px solid var(--border);border-radius:8px;padding:10px 13px;font-size:.8rem;color:var(--text2)">
+          <span style="color:var(--accent2);font-weight:700">🎯 Recommandation plateforme : </span>${data.best_platform}
+        </div>` : ''}
+      </div>
+    </div>
+
+    <!-- ANNONCE -->
+    <div class="rcard">
+      <div class="rcard-head">
+        <span class="rcard-title">✍️ Annonce prête à publier</span>
+        <button class="copy-btn" onclick="navigator.clipboard.writeText(document.getElementById('annonceBox').textContent).then(()=>showToast('✅ Copié dans le presse-papier !'))">📋 Copier</button>
+      </div>
+      <div class="rcard-body">
+        <div class="annonce-box" id="annonceBox">${data.annonce}</div>
+        <div class="tags-row">${data.tags.map(t => `<span class="tag-chip">#${t}</span>`).join('')}</div>
+      </div>
+    </div>
+  `;
+
+  setTimeout(() => {
+    const fill = document.getElementById('confFill');
+    if (fill) fill.style.width = data.confidence + '%';
+  }, 150);
+}
+
+/* ─── TRENDS PAGE ─── */
+let trendsLoaded = false;
+
+const TREND_CATEGORIES = [
+  { id:'sneakers',   emoji:'👟', name:'Sneakers',          badge:'hot',   desc:'Marché en forte hausse, Nike/Adidas très demandés' },
+  { id:'iphones',    emoji:'📱', name:'iPhones & Mobiles',  badge:'up',    desc:'Valeur stable, rotation rapide' },
+  { id:'consoles',   emoji:'🎮', name:'Consoles & Jeux',    badge:'up',    desc:'PS5, Switch — offre tendue, marges solides' },
+  { id:'luxe',       emoji:'👜', name:'Sacs & Luxe',        badge:'up',    desc:'Vestiaire collecte, ROI élevé' },
+  { id:'montres',    emoji:'⌚', name:'Montres',             badge:'steady',desc:'Segment stable, expertise requise' },
+  { id:'vetements',  emoji:'👗', name:'Vêtements tendance', badge:'hot',   desc:'Vintage & streetwear en plein boom' },
+  { id:'lego',       emoji:'🧱', name:'LEGO & Jouets',      badge:'up',    desc:'Niche rentable, sets retirés = +value' },
+  { id:'vinyles',    emoji:'🎵', name:'Vinyles & Hifi',     badge:'steady',desc:'Passion market, bonnes marges sur raretés' },
+];
+
+function generateSparklineData(trend, points = 24) {
+  const base = trend === 'hot' ? 65 : trend === 'up' ? 50 : 40;
+  let v = base + Math.random() * 10;
+  const data = [];
+  for (let i = 0; i < points; i++) {
+    v += (Math.random() - 0.42) * 6;
+    v = Math.max(20, Math.min(95, v));
+    data.push(v);
+  }
+  return data;
+}
+
+function drawSparkline(canvas, data, color = '#7C6EF8', fillColor = 'rgba(124,110,248,0.12)') {
+  const ctx = canvas.getContext('2d');
+  const W = canvas.width = canvas.offsetWidth * window.devicePixelRatio;
+  const H = canvas.height = 70 * window.devicePixelRatio;
+  ctx.scale(window.devicePixelRatio, window.devicePixelRatio);
+  const w = canvas.offsetWidth, h = 70;
+  ctx.clearRect(0, 0, w, h);
+  const min = Math.min(...data), max = Math.max(...data);
+  const norm = v => h - 6 - ((v - min) / (max - min + 0.001)) * (h - 12);
+  const xStep = w / (data.length - 1);
+
+  ctx.beginPath();
+  ctx.moveTo(0, norm(data[0]));
+  for (let i = 1; i < data.length; i++) ctx.lineTo(i * xStep, norm(data[i]));
+  ctx.strokeStyle = color;
+  ctx.lineWidth = 1.5;
+  ctx.stroke();
+
+  ctx.lineTo(w, h); ctx.lineTo(0, h); ctx.closePath();
+  ctx.fillStyle = fillColor;
+  ctx.fill();
+}
+
+function drawBigChart(canvas, data, color = '#7C6EF8') {
+  const ctx = canvas.getContext('2d');
+  const W = canvas.width = canvas.offsetWidth * window.devicePixelRatio;
+  const H = canvas.height = 220 * window.devicePixelRatio;
+  ctx.scale(window.devicePixelRatio, window.devicePixelRatio);
+  const w = canvas.offsetWidth, h = 220;
+  ctx.clearRect(0, 0, w, h);
+
+  // Grid
+  ctx.strokeStyle = 'rgba(255,255,255,0.05)';
+  ctx.lineWidth = 1;
+  for (let i = 0; i <= 4; i++) {
+    const y = (h - 20) * i / 4 + 10;
+    ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(w, y); ctx.stroke();
+  }
+
+  const min = Math.min(...data), max = Math.max(...data);
+  const norm = v => h - 20 - ((v - min) / (max - min + 0.001)) * (h - 30);
+  const xStep = w / (data.length - 1);
+
+  // Gradient fill
+  const grad = ctx.createLinearGradient(0, 0, 0, h);
+  grad.addColorStop(0, color + '30');
+  grad.addColorStop(1, color + '00');
+
+  ctx.beginPath();
+  ctx.moveTo(0, norm(data[0]));
+  for (let i = 1; i < data.length; i++) {
+    const cx = (i - 0.5) * xStep, cy = (norm(data[i-1]) + norm(data[i])) / 2;
+    ctx.quadraticCurveTo((i-1)*xStep, norm(data[i-1]), cx, cy);
+  }
+  ctx.lineTo(w, norm(data[data.length-1]));
+  ctx.strokeStyle = color;
+  ctx.lineWidth = 2;
+  ctx.stroke();
+
+  ctx.lineTo(w, h); ctx.lineTo(0, h); ctx.closePath();
+  ctx.fillStyle = grad;
+  ctx.fill();
+
+  // Last point dot
+  const lx = (data.length-1)*xStep, ly = norm(data[data.length-1]);
+  ctx.beginPath(); ctx.arc(lx, ly, 4, 0, Math.PI*2);
+  ctx.fillStyle = color; ctx.fill();
+  ctx.beginPath(); ctx.arc(lx, ly, 7, 0, Math.PI*2);
+  ctx.strokeStyle = color + '50'; ctx.lineWidth = 2; ctx.stroke();
+}
+
+const trendsData = {};
+
+async function loadTrends() {
+  trendsLoaded = true;
+  const grid = document.getElementById('trendsGrid');
+  grid.innerHTML = TREND_CATEGORIES.map(cat => `
+    <div class="trend-card" id="tcard-${cat.id}" onclick="openTrendDetail('${cat.id}')">
+      <div class="trend-card-head">
+        <div class="trend-name">
+          <span class="trend-emoji">${cat.emoji}</span>
+          ${cat.name}
+        </div>
+        <span class="trend-badge ${cat.badge}">${cat.badge === 'hot' ? '🔥 Hot' : cat.badge === 'up' ? '↑ Hausse' : '→ Stable'}</span>
+      </div>
+      <div class="trend-stats" id="tstats-${cat.id}">
+        <div class="tstat"><div class="tstat-val" style="color:var(--muted2)">…</div><div class="tstat-lbl">Marge moy.</div></div>
+        <div class="tstat"><div class="tstat-val" style="color:var(--muted2)">…</div><div class="tstat-lbl">Délai vente</div></div>
+        <div class="tstat"><div class="tstat-val" style="color:var(--muted2)">…</div><div class="tstat-lbl">Volume</div></div>
+      </div>
+      <div class="mini-chart">
+        <canvas class="sparkline" id="spark-${cat.id}"></canvas>
+      </div>
+      <div class="trend-footer">
+        <div class="trend-advice" id="tadvice-${cat.id}">${cat.desc}</div>
+        <button class="trend-action">Analyser →</button>
+      </div>
+    </div>
+  `).join('');
+
+  // Draw sparklines immediately with dummy data, fetch AI data after
+  TREND_CATEGORIES.forEach(cat => {
+    const sparkData = generateSparklineData(cat.badge);
+    trendsData[cat.id] = { sparkData };
+    setTimeout(() => {
+      const c = document.getElementById('spark-' + cat.id);
+      if (c) drawSparkline(c, sparkData,
+        cat.badge === 'hot' ? '#F87171' : cat.badge === 'up' ? '#2DD4A0' : '#7C6EF8',
+        cat.badge === 'hot' ? 'rgba(248,113,113,0.1)' : cat.badge === 'up' ? 'rgba(45,212,160,0.1)' : 'rgba(124,110,248,0.1)'
+      );
+    }, 100);
+  });
+
+  fetchTrendsData();
+}
+
+async function fetchTrendsData() {
+  const prompt = `Tu es un expert en revente seconde main. Analyse le marché actuel pour ces 8 catégories sur les plateformes françaises (Vinted, Leboncoin, eBay).
+
+Pour CHAQUE catégorie, donne des données RÉELLES et PRÉCISES basées sur tes connaissances du marché.
+
+Retourne UNIQUEMENT un JSON valide, sans markdown ni backticks :
+
+{
+  "sneakers":   {"margin_avg": "<ex:45%>", "sell_time": "<ex:3-7j>", "volume": "<ex:Élevé>", "advice": "<conseil court 1 phrase>", "top_items": [{"name":"<article>","buy":"<€>","sell":"<€>","margin":"<€>"},{"name":"<article>","buy":"<€>","sell":"<€>","margin":"<€>"},{"name":"<article>","buy":"<€>","sell":"<€>","margin":"<€>"}]},
+  "iphones":    {"margin_avg": "…", "sell_time": "…", "volume": "…", "advice": "…", "top_items": […]},
+  "consoles":   {"margin_avg": "…", "sell_time": "…", "volume": "…", "advice": "…", "top_items": […]},
+  "luxe":       {"margin_avg": "…", "sell_time": "…", "volume": "…", "advice": "…", "top_items": […]},
+  "montres":    {"margin_avg": "…", "sell_time": "…", "volume": "…", "advice": "…", "top_items": […]},
+  "vetements":  {"margin_avg": "…", "sell_time": "…", "volume": "…", "advice": "…", "top_items": […]},
+  "lego":       {"margin_avg": "…", "sell_time": "…", "volume": "…", "advice": "…", "top_items": […]},
+  "vinyles":    {"margin_avg": "…", "sell_time": "…", "volume": "…", "advice": "…", "top_items": […]}
+}`;
+
+  try {
+    const res = await fetch('https://api.anthropic.com/v1/messages', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        model: 'claude-sonnet-4-20250514',
+        max_tokens: 2000,
+        messages: [{ role: 'user', content: prompt }]
+      })
+    });
+    if (!res.ok) throw new Error('API ' + res.status);
+    const d   = await res.json();
+    const raw = d.content.map(b => b.text || '').join('').replace(/```json|```/g, '').trim();
+    const data = JSON.parse(raw);
+
+    TREND_CATEGORIES.forEach(cat => {
+      const info = data[cat.id];
+      if (!info) return;
+      trendsData[cat.id] = { ...trendsData[cat.id], ...info };
+
+      const stats = document.getElementById('tstats-' + cat.id);
+      if (stats) {
+        const isUp = cat.badge !== 'steady';
+        stats.innerHTML = `
+          <div class="tstat"><div class="tstat-val ${isUp?'pos':''}">${info.margin_avg}</div><div class="tstat-lbl">Marge moy.</div></div>
+          <div class="tstat"><div class="tstat-val">${info.sell_time}</div><div class="tstat-lbl">Délai vente</div></div>
+          <div class="tstat"><div class="tstat-val">${info.volume}</div><div class="tstat-lbl">Volume</div></div>
+        `;
+      }
+      const adv = document.getElementById('tadvice-' + cat.id);
+      if (adv) adv.textContent = info.advice;
+    });
+
+    // Update top deals
+    const firstCat = TREND_CATEGORIES[0];
+    updateTopDeals(firstCat.id);
+
+  } catch(e) {
+    console.error('Trends fetch error', e);
+  }
+}
+
+function updateTopDeals(catId) {
+  const info = trendsData[catId];
+  const cat  = TREND_CATEGORIES.find(c => c.id === catId);
+  if (!info || !info.top_items) return;
+
+  const wrap = document.getElementById('topDealsWrap');
+  wrap.innerHTML = `
+    <div style="font-size:.75rem;color:var(--muted2);margin-bottom:14px">
+      Meilleures opportunités actuelles en <strong style="color:var(--text)">${cat.emoji} ${cat.name}</strong>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:8px;">
+      ${info.top_items.map((item, i) => `
+        <div class="buy-item">
+          <div>
+            <div class="buy-item-name">${['🥇','🥈','🥉'][i] || '🏅'} ${item.name}</div>
+            <div class="buy-item-meta">Achat ~${item.buy} → Revente ~${item.sell}</div>
+          </div>
+          <div style="text-align:right">
+            <div class="buy-item-price">${item.sell}</div>
+            <div class="buy-item-margin">+${item.margin}</div>
+          </div>
+        </div>
+      `).join('')}
+    </div>
+  `;
+}
+
+/* ─── TREND DETAIL MODAL ─── */
+async function openTrendDetail(catId) {
+  const cat  = TREND_CATEGORIES.find(c => c.id === catId);
+  const info = trendsData[catId] || {};
+
+  document.getElementById('detailTitle').textContent = `${cat.emoji} Analyse détaillée — ${cat.name}`;
+  const body = document.getElementById('detailBody');
+
+  body.innerHTML = `
+    <div class="detail-chart-wrap">
+      <canvas class="big-chart" id="bigChart"></canvas>
+    </div>
+    <div class="detail-stats-grid">
+      <div class="detail-stat">
+        <span class="detail-stat-val ${cat.badge!=='steady'?'pos':''}">${info.margin_avg || '…'}</span>
+        <span class="detail-stat-lbl">Marge moyenne</span>
+      </div>
+      <div class="detail-stat">
+        <span class="detail-stat-val">${info.sell_time || '…'}</span>
+        <span class="detail-stat-lbl">Délai vente moyen</span>
+      </div>
+      <div class="detail-stat">
+        <span class="detail-stat-val">${info.volume || '…'}</span>
+        <span class="detail-stat-lbl">Volume marché</span>
+      </div>
+      <div class="detail-stat">
+        <span class="detail-stat-val ${cat.badge==='hot'?'':cat.badge==='up'?'pos':''}">${cat.badge==='hot'?'🔥 Chaud':cat.badge==='up'?'↑ Hausse':'→ Stable'}</span>
+        <span class="detail-stat-lbl">Tendance</span>
+      </div>
+    </div>
+    <div id="detailAnalysisSection">
+      <div class="detail-analysis" id="detailAnalysis" style="background:var(--bg3);border:1px solid var(--border);border-radius:10px;padding:14px;">
+        ${info.advice || `<span style="color:var(--muted2)">Chargement de l'analyse approfondie…</span>`}
+      </div>
+    </div>
+    ${info.top_items ? `
+    <div class="best-buy-section" style="margin-top:16px">
+      <div class="best-buy-title">🏆 Top articles à acheter-revendre</div>
+      <div class="buy-items">
+        ${info.top_items.map((item, i) => `
+          <div class="buy-item">
+            <div>
+              <div class="buy-item-name">${['🥇','🥈','🥉'][i]||'🏅'} ${item.name}</div>
+              <div class="buy-item-meta">Achat ~${item.buy} → Revente ~${item.sell}</div>
+            </div>
+            <div style="text-align:right">
+              <div class="buy-item-price">${item.sell}</div>
+              <div class="buy-item-margin">+${item.margin}</div>
+            </div>
+          </div>
+        `).join('')}
+      </div>
+    </div>` : ''}
+  `;
+
+  document.getElementById('detailModal').classList.add('open');
+
+  setTimeout(() => {
+    const c = document.getElementById('bigChart');
+    if (c && trendsData[catId] && trendsData[catId].sparkData) {
+      const bigData = generateSparklineData(cat.badge, 60);
+      drawBigChart(c, bigData,
+        cat.badge === 'hot' ? '#F87171' : cat.badge === 'up' ? '#2DD4A0' : '#7C6EF8'
+      );
+    }
+  }, 80);
+
+  // Fetch deep analysis if not already done
+  if (!info.deep_analysis) {
+    fetchDeepAnalysis(catId, cat);
+  } else {
+    document.getElementById('detailAnalysis').textContent = info.deep_analysis;
+  }
+
+  updateTopDeals(catId);
+}
+
+async function fetchDeepAnalysis(catId, cat) {
+  const prompt = `Tu es un expert en revente seconde main sur Vinted, Leboncoin et eBay France.
+Donne une analyse de marché DÉTAILLÉE et ACTIONNABLE pour la catégorie "${cat.name}" :
+- État du marché en ce moment (offre vs demande)
+- Quels sous-segments sont les plus rentables
+- Conseils pratiques pour acheter au bon prix et revendre vite
+- Erreurs à éviter
+- Timing optimal (saisons, événements)
+Réponse en 4-5 phrases précises et concrètes, ton expert.`;
+
+  try {
+    const res = await fetch('https://api.anthropic.com/v1/messages', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        model: 'claude-sonnet-4-20250514',
+        max_tokens: 400,
+        messages: [{ role: 'user', content: prompt }]
+      })
+    });
+    const d    = await res.json();
+    const text = d.content.map(b => b.text || '').join('').trim();
+    trendsData[catId].deep_analysis = text;
+    const el = document.getElementById('detailAnalysis');
+    if (el) el.textContent = text;
+  } catch(e) { console.error(e); }
+}
+
+function closeDetail() { document.getElementById('detailModal').classList.remove('open'); }
+function closeDetailBg(e) { if (e.target === document.getElementById('detailModal')) closeDetail(); }
+
+/* ─── INIT ─── */
+document.addEventListener('DOMContentLoaded', () => {
+  // nothing to init on start
+});
+</script>
+</body>
+</html>
